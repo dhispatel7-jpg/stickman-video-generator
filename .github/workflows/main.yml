@@ -25,3 +25,12 @@ jobs:
       - name: Run video generator
         working-directory: stickman-video-generator-full
         run: python animation.py
+
+      - name: Upload generated video
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-video
+          path: |
+            stickman-video-generator-full/*.mp4
+            stickman-video-generator-full/output/**
+          if-no-files-found: warn
